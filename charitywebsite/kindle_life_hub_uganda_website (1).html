@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindle Life Hub Uganda — Empowering Communities</title>
+<link rel="icon" href="assets/WhatsApp%20Image%202026-05-06%20at%208.53.38%20AM.jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #1a6b3c;
+  --green-d: #0d3d22;
+  --green-l: #2d8a52;
+  --green-p: #e8f5ed;
+  --green-m: #7ed8a0;
+  --amber: #e08b1a;
+  --amber-p: #fdf3e1;
+  --amber-d: #c5780e;
+  --dark: #1a1a1a;
+  --mid: #4a5568;
+  --light: #718096;
+  --surface: #ffffff;
+  --surface-alt: #f7faf8;
+  --border: #dde8e2;
+  --radius: 16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  background: #fff;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* === PAGE SYSTEM === */
+.page { display: none; }
+.page.active { display: block; }
+
+/* === NAV === */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 5%;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; text-decoration: none;
+}
+.logo-mark {
+  width: 40px; height: 40px;
+  background: var(--green);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 900;
+}
+.logo-words { line-height: 1.2; }
+.logo-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--green);
+}
+.logo-sub {
+  font-size: 10px; color: var(--light);
+  text-transform: uppercase; letter-spacing: .07em;
+}
+
+.nav-links {
+  display: flex; gap: 28px; list-style: none; align-items: center;
+}
+.nav-links a {
+  font-size: 14px; font-weight: 500;
+  color: var(--mid); text-decoration: none;
+  cursor: pointer; transition: color .2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--green); }
+
+.nav-donate {
+  background: var(--amber);
+  color: white; font-size: 14px; font-weight: 600;
+  padding: 10px 24px; border-radius: 50px;
+  cursor: pointer; border: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: all .2s;
+}
+.nav-donate:hover { background: var(--amber-d); transform: translateY(-1px); }
+
+.hamburger {
+  display: none;
+  background: none; border: none;
+  font-size: 22px; cursor: pointer;
+  color: var(--dark);
+}
+
+/* === SHARED SECTION UTILITIES === */
+.section { padding: 96px 5%; }
+.section-sm { padding: 64px 5%; }
+.container { max-width: 1140px; margin: 0 auto; }
+
+.tag {
+  display: inline-block;
+  padding: 4px 14px; border-radius: 50px;
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em;
+  margin-bottom: 14px;
+}
+.tag-green { background: var(--green-p); color: var(--green); }
+.tag-amber { background: var(--amber-p); color: var(--amber); }
+.tag-white { background: rgba(255,255,255,.15); color: white; }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 900;
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+.section-desc {
+  font-size: 16px; color: var(--mid);
+  line-height: 1.75; max-width: 560px;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 50px;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer; border: none;
+  font-family: 'DM Sans', sans-serif;
+  text-decoration: none; transition: all .2s;
+}
+.btn-amber { background: var(--amber); color: white; }
+.btn-amber:hover { background: var(--amber-d); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(224,139,26,.35); }
+.btn-white { background: white; color: var(--green); }
+.btn-white:hover { background: var(--green-p); }
+.btn-outline-white { border: 1.5px solid rgba(255,255,255,.45); color: white; background: transparent; }
+.btn-outline-white:hover { border-color: white; background: rgba(255,255,255,.08); }
+.btn-outline-green { border: 1.5px solid var(--green); color: var(--green); background: transparent; }
+.btn-outline-green:hover { background: var(--green-p); }
+.btn-green { background: var(--green); color: white; }
+.btn-green:hover { background: var(--green-d); transform: translateY(-2px); }
+
+/* =========================================
+   HOME PAGE
+   ========================================= */
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, rgba(10,46,24,0.8) 0%, rgba(26,107,60,0.8) 55%, rgba(45,138,82,0.8) 100%), url('assets/WhatsApp%20Image%202026-05-06%20at%208.53.38%20AM.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  padding: 120px 5% 80px;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -150px; right: -150px;
+  width: 700px; height: 700px;
+  background: rgba(255,255,255,.03); border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -100px; left: 30%;
+  width: 500px; height: 500px;
+  background: rgba(255,255,255,.025); border-radius: 50%;
+}
+.hero-content { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 6px 16px; border-radius: 50px;
+  color: rgba(255,255,255,.9);
+  font-size: 13px; font-weight: 500;
+  letter-spacing: .03em; margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--amber); border-radius: 50%;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 5.5vw, 74px);
+  font-weight: 900; color: white;
+  line-height: 1.08; margin-bottom: 24px;
+}
+.hero h1 em { font-style: italic; color: var(--green-m); }
+
+.hero-p {
+  color: rgba(255,255,255,.75);
+  font-size: 17px; line-height: 1.75;
+  max-width: 500px; margin-bottom: 40px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-stats {
+  display: flex; gap: 48px;
+  margin-top: 56px; padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,.13);
+}
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; font-weight: 900; color: white; line-height: 1;
+}
+.hero-stat-lbl {
+  font-size: 12px; color: rgba(255,255,255,.55);
+  text-transform: uppercase; letter-spacing: .07em; margin-top: 4px;
+}
+
+/* Hero Visual */
+.hero-visual {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 240px 100px 110px;
+  gap: 12px;
+}
+.hv-card {
+  border-radius: 18px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,.1);
+  transition: transform .25s;
+}
+.hv-card:hover { transform: scale(1.02); }
+.hv-1 {
+  grid-column: 1; grid-row: 1;
+  background: linear-gradient(135deg, #0d3d22, #1a5c32);
+  flex-direction: column; gap: 6px;
+}
+.hv-1-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px; font-weight: 900;
+  color: var(--green-m); line-height: 1;
+}
+.hv-1-lbl { color: rgba(255,255,255,.65); font-size: 13px; text-align: center; }
+.hv-2 {
+  grid-column: 2; grid-row: 1;
+  background: var(--amber); font-size: 56px;
+}
+.hv-3 {
+  grid-column: 2; grid-row: 2;
+  background: rgba(255,255,255,.1);
+  font-size: 13px; color: rgba(255,255,255,.8);
+  font-weight: 500; text-align: center;
+  padding: 16px;
+}
+.hv-4 {
+  grid-column: 1; grid-row: 2;
+  background: rgba(255,255,255,.08);
+  font-size: 13px; color: rgba(255,255,255,.8); padding: 16px;
+  flex-direction: column; align-items: flex-start; gap: 4px;
+}
+.hv-4 strong { color: var(--green-m); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.hv-5 {
+  grid-column: 1 / 3; grid-row: 3;
+  background: rgba(255,255,255,.05);
+  gap: 12px; flex-wrap: wrap; padding: 0 20px;
+}
+.hv-badge {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.18);
+  color: white; padding: 8px 16px; border-radius: 50px;
+  font-size: 12px; font-weight: 500;
+}
+
+/* Quick Actions strip */
+.quick-strip {
+  background: var(--surface-alt);
+  padding: 0 5%;
+}
+.quick-inner {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 2px; max-width: 1100px; margin: 0 auto;
+  transform: translateY(-44px);
+  background: var(--border); border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0,0,0,.1);
+}
+.qa-card {
+  background: white; padding: 30px 24px;
+  display: flex; gap: 16px; align-items: flex-start;
+  cursor: pointer; transition: background .2s;
+}
+.qa-card:hover { background: var(--green-p); }
+.qa-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.qa-ig { background: var(--green-p); }
+.qa-ia { background: var(--amber-p); }
+.qa-ib { background: #e8f0fe; }
+.qa-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.qa-card p { font-size: 13px; color: var(--light); line-height: 1.5; }
+
+/* About strip on home */
+.home-about {
+  background: var(--surface-alt);
+  padding: 24px 5% 96px;
+}
+.home-about-inner {
+  max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.about-card-big {
+  background: var(--green); border-radius: 24px;
+  padding: 48px 40px; color: white;
+  position: relative; overflow: hidden;
+}
+.about-card-big::before {
+  content: ''; position: absolute;
+  top: -80px; right: -80px;
+  width: 250px; height: 250px;
+  background: rgba(255,255,255,.04); border-radius: 50%;
+}
+.about-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700;
+  line-height: 1.45; margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+.about-quote-src {
+  font-size: 13px; color: rgba(255,255,255,.55);
+  position: relative; z-index: 1;
+}
+.about-minis {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 12px;
+}
+.about-mini {
+  background: white; border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.about-mini h4 {
+  font-size: 11px; font-weight: 600;
+  color: var(--green); text-transform: uppercase;
+  letter-spacing: .06em; margin-bottom: 8px;
+}
+.about-mini p { font-size: 13px; color: var(--mid); line-height: 1.55; }
+
+.value-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.pill {
+  background: var(--green-p); color: var(--green);
+  border: 1px solid rgba(26,107,60,.15);
+  padding: 8px 16px; border-radius: 50px;
+  font-size: 13px; font-weight: 500;
+}
+
+/* Programs preview on home */
+.programs-preview-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 20px; margin-top: 48px;
+}
+.prog-preview-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px 24px;
+  cursor: pointer; transition: all .25s;
+  position: relative; overflow: hidden;
+}
+.prog-preview-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: var(--green);
+  transform: scaleX(0); transition: transform .25s;
+}
+.prog-preview-card:hover::after { transform: scaleX(1); }
+.prog-preview-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(26,107,60,.1); background: white; }
+.prog-preview-card.active-prog {
+  background: var(--green); border-color: var(--green);
+  grid-column: 1 / 3;
+}
+.prog-icon { font-size: 32px; margin-bottom: 16px; }
+.prog-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700; margin-bottom: 8px;
+}
+.prog-preview-card.active-prog .prog-title,
+.prog-preview-card.active-prog .prog-desc { color: white; }
+.prog-preview-card.active-prog .prog-desc { color: rgba(255,255,255,.75); }
+.prog-desc { font-size: 13px; color: var(--mid); line-height: 1.6; }
+.active-badge {
+  display: inline-block; background: var(--amber);
+  color: white; padding: 3px 12px; border-radius: 50px;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+
+/* Impact counters on home */
+.impact-strip {
+  background: var(--dark); padding: 80px 5%;
+}
+.impact-strip .section-title { color: white; }
+.impact-strip .section-desc { color: rgba(255,255,255,.6); }
+.impact-counters {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  margin-top: 64px; gap: 2px;
+  background: rgba(255,255,255,.07);
+  border-radius: 20px; overflow: hidden;
+}
+.ic-card {
+  padding: 48px 28px; text-align: center;
+  background: rgba(255,255,255,.03);
+  border-right: 1px solid rgba(255,255,255,.05);
+  transition: background .2s;
+}
+.ic-card:last-child { border-right: none; }
+.ic-card:hover { background: rgba(255,255,255,.07); }
+.ic-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 900;
+  color: var(--green-m); line-height: 1; margin-bottom: 8px;
+}
+.ic-lbl {
+  font-size: 13px; color: rgba(255,255,255,.5);
+  text-transform: uppercase; letter-spacing: .07em;
+}
+
+/* Testimonial / Goal callout */
+.goal-banner {
+  background: linear-gradient(135deg, var(--green-p) 0%, white 60%);
+  border: 1px solid var(--border);
+  border-radius: 24px; padding: 56px 60px;
+  display: flex; gap: 64px; align-items: center;
+  margin: 0 5% 80px; max-width: 1100px; margin-left: auto; margin-right: auto;
+}
+.goal-icon { font-size: 64px; flex-shrink: 0; }
+.goal-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 900; margin-bottom: 12px;
+}
+.goal-text p { font-size: 15px; color: var(--mid); line-height: 1.7; max-width: 560px; }
+
+/* =========================================
+   ABOUT PAGE
+   ========================================= */
+.about-hero {
+  background: linear-gradient(135deg, #0a2e18, var(--green));
+  padding: 140px 5% 80px;
+  position: relative; overflow: hidden;
+}
+.about-hero::before {
+  content: ''; position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: rgba(255,255,255,.03); border-radius: 50%;
+}
+.about-hero-inner { max-width: 700px; position: relative; z-index: 2; }
+.about-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 900;
+  color: white; line-height: 1.1; margin-bottom: 20px;
+}
+.about-hero p { color: rgba(255,255,255,.75); font-size: 17px; line-height: 1.75; }
+
+.about-story {
+  max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+}
+.about-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700; margin-bottom: 16px;
+}
+.about-body p { font-size: 15px; color: var(--mid); line-height: 1.75; margin-bottom: 20px; }
+
+.mv-cards { display: flex; flex-direction: column; gap: 16px; }
+.mv-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px;
+}
+.mv-card-head {
+  display: flex; gap: 14px; align-items: center; margin-bottom: 12px;
+}
+.mv-dot {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  flex-shrink: 0;
+}
+.mv-dot-g { background: var(--green-p); }
+.mv-dot-a { background: var(--amber-p); }
+.mv-card h4 {
+  font-size: 14px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--green);
+}
+.mv-card p { font-size: 14px; color: var(--mid); line-height: 1.65; }
+
+.approach-grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 16px; margin-top: 48px;
+}
+.approach-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px;
+}
+.approach-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.approach-item p { font-size: 13px; color: var(--mid); line-height: 1.55; }
+
+/* =========================================
+   PROGRAMS PAGE
+   ========================================= */
+.programs-hero {
+  background: linear-gradient(135deg, #0a2e18, var(--green));
+  padding: 140px 5% 80px;
+}
+.programs-hero-inner { max-width: 700px; position: relative; z-index: 2; }
+.programs-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 900;
+  color: white; line-height: 1.1; margin-bottom: 20px;
+}
+.programs-hero p { color: rgba(255,255,255,.75); font-size: 17px; line-height: 1.75; }
+
+.programs-full {
+  max-width: 1140px; margin: 0 auto;
+}
+
+.prog-card-full {
+  display: grid; grid-template-columns: 1fr 2fr;
+  gap: 48px; align-items: start;
+  padding: 56px 0; border-bottom: 1px solid var(--border);
+}
+.prog-card-full:last-child { border-bottom: none; }
+.prog-card-full.reverse { direction: rtl; }
+.prog-card-full.reverse > * { direction: ltr; }
+
+.prog-sidebar {
+  background: var(--surface-alt);
+  border-radius: 20px; padding: 32px 28px;
+  border: 1px solid var(--border); text-align: center;
+}
+.prog-big-icon { font-size: 56px; margin-bottom: 12px; }
+.prog-sidebar h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; margin-bottom: 8px;
+}
+.prog-sidebar p { font-size: 13px; color: var(--mid); }
+
+.prog-body h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; font-weight: 900;
+  margin-bottom: 16px; margin-top: 4px;
+}
+.prog-body p { font-size: 15px; color: var(--mid); line-height: 1.75; margin-bottom: 20px; }
+.prog-features {
+  list-style: none;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-top: 20px;
+}
+.prog-features li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; color: var(--mid);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+}
+.prog-features li::before {
+  content: ''; width: 8px; height: 8px;
+  background: var(--green); border-radius: 50%; flex-shrink: 0;
+}
+.prog-card-full.featured-prog .prog-sidebar {
+  background: var(--green); border-color: var(--green);
+}
+.prog-card-full.featured-prog .prog-sidebar h3,
+.prog-card-full.featured-prog .prog-sidebar p { color: white; }
+.prog-card-full.featured-prog .prog-sidebar p { color: rgba(255,255,255,.7); }
+
+/* =========================================
+   IMPACT PAGE
+   ========================================= */
+.impact-hero {
+  background: linear-gradient(135deg, #0a2e18, var(--green));
+  padding: 140px 5% 80px;
+}
+.impact-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 900;
+  color: white; line-height: 1.1; margin-bottom: 20px; max-width: 700px;
+}
+.impact-hero p { color: rgba(255,255,255,.75); font-size: 17px; line-height: 1.75; max-width: 600px; }
+
+.impact-big-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 20px; max-width: 1140px; margin: 0 auto;
+}
+.impact-big-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 36px 28px;
+  text-align: center; transition: all .25s;
+}
+.impact-big-card:hover { box-shadow: 0 12px 36px rgba(26,107,60,.1); transform: translateY(-4px); }
+.impact-big-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 900;
+  color: var(--green); line-height: 1; margin-bottom: 10px;
+}
+.impact-big-lbl { font-size: 14px; color: var(--mid); font-weight: 500; }
+
+.achievements-section { max-width: 1140px; margin: 0 auto; }
+.achievements-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; margin-top: 48px; }
+.ach-card {
+  background: var(--surface-alt); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.ach-check {
+  width: 36px; height: 36px; background: var(--green-p);
+  border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; color: var(--green);
+  font-size: 18px; flex-shrink: 0;
+}
+.ach-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.ach-card p { font-size: 14px; color: var(--mid); line-height: 1.6; }
+
+.goal-callout {
+  background: linear-gradient(135deg, var(--green), var(--green-l));
+  border-radius: 24px; padding: 56px 60px;
+  display: flex; gap: 48px; align-items: center;
+  max-width: 1140px; margin: 64px auto 0;
+}
+.goal-callout-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900;
+  color: white; margin-bottom: 14px;
+}
+.goal-callout-text p { color: rgba(255,255,255,.75); font-size: 15px; line-height: 1.75; }
+.goal-callout-icon { font-size: 72px; flex-shrink: 0; }
+
+/* =========================================
+   GET INVOLVED PAGE
+   ========================================= */
+.involve-hero {
+  background: linear-gradient(135deg, #0a2e18, var(--green));
+  padding: 140px 5% 80px;
+}
+.involve-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 900;
+  color: white; line-height: 1.1; margin-bottom: 20px; max-width: 700px;
+}
+.involve-hero p { color: rgba(255,255,255,.75); font-size: 17px; line-height: 1.75; max-width: 600px; }
+
+.involve-options {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; max-width: 1140px; margin: 0 auto;
+}
+.involve-opt {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 40px 32px;
+  text-align: center; cursor: pointer; transition: all .25s;
+}
+.involve-opt:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(26,107,60,.12); border-color: var(--green); }
+.involve-opt-icon { font-size: 48px; margin-bottom: 20px; }
+.involve-opt h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; margin-bottom: 12px;
+}
+.involve-opt p { font-size: 14px; color: var(--mid); line-height: 1.65; margin-bottom: 24px; }
+
+.partner-section {
+  background: var(--surface-alt);
+  max-width: 100%; padding: 80px 5%;
+}
+.partner-inner { max-width: 1140px; margin: 0 auto; }
+.partner-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 20px; margin-top: 48px;
+}
+.partner-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px;
+}
+.partner-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.partner-card p { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+/* =========================================
+   DONATE PAGE
+   ========================================= */
+.donate-hero {
+  background: linear-gradient(135deg, var(--green-d), var(--green));
+  padding: 140px 5% 80px; position: relative; overflow: hidden;
+}
+.donate-hero::before {
+  content: ''; position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: rgba(255,255,255,.03); border-radius: 50%;
+}
+.donate-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 900;
+  color: white; line-height: 1.1; margin-bottom: 20px;
+  max-width: 700px; position: relative; z-index: 2;
+}
+.donate-hero p {
+  color: rgba(255,255,255,.75); font-size: 17px; line-height: 1.75;
+  max-width: 600px; position: relative; z-index: 2;
+}
+
+.donate-layout {
+  display: grid; grid-template-columns: 1.3fr 1fr;
+  gap: 60px; max-width: 1140px; margin: 0 auto;
+  align-items: start;
+}
+.donate-why h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900; margin-bottom: 16px;
+}
+.donate-why p { font-size: 15px; color: var(--mid); line-height: 1.75; margin-bottom: 32px; }
+.donate-reasons { display: flex; flex-direction: column; gap: 16px; }
+.reason {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.reason-icon {
+  width: 40px; height: 40px; background: var(--green-p);
+  border-radius: 10px; display: flex;
+  align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.reason h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.reason p { font-size: 13px; color: var(--mid); line-height: 1.55; }
+
+.donate-card-wrap {
+  background: white; border: 1px solid var(--border);
+  border-radius: 24px; padding: 36px; position: sticky; top: 90px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.06);
+}
+.donate-card-wrap h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900; margin-bottom: 8px;
+}
+.donate-card-wrap > p { font-size: 14px; color: var(--mid); margin-bottom: 24px; }
+.bank-table {
+  background: var(--surface-alt); border-radius: 12px;
+  padding: 20px; margin-bottom: 28px;
+}
+.bank-row {
+  display: flex; justify-content: space-between;
+  padding: 9px 0; font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.bank-row:last-child { border-bottom: none; }
+.bank-key { color: var(--light); }
+.bank-val { font-weight: 600; }
+.copy-btn {
+  width: 100%; background: var(--amber); color: white;
+  border: none; padding: 16px; border-radius: 12px;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all .2s; margin-bottom: 16px;
+}
+.copy-btn:hover { background: var(--amber-d); }
+.copy-btn.copied { background: var(--green); }
+.donate-note {
+  text-align: center; font-size: 12px; color: var(--light);
+  line-height: 1.6;
+}
+
+/* =========================================
+   CONTACT PAGE
+   ========================================= */
+.contact-hero {
+  background: linear-gradient(135deg, #0a2e18, var(--green));
+  padding: 140px 5% 80px;
+}
+.contact-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 900;
+  color: white; line-height: 1.1; margin-bottom: 20px; max-width: 700px;
+}
+.contact-hero p { color: rgba(255,255,255,.75); font-size: 17px; line-height: 1.75; max-width: 600px; }
+
+.contact-layout {
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: 60px; max-width: 1140px; margin: 0 auto;
+  align-items: start;
+}
+
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+.contact-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.ci-icon {
+  width: 44px; height: 44px; background: var(--green-p);
+  border-radius: 12px; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.contact-card h4 { font-size: 13px; font-weight: 600; color: var(--light); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.contact-card p { font-size: 14px; font-weight: 500; color: var(--dark); }
+.contact-card a { color: var(--green); text-decoration: none; }
+
+.contact-form-wrap {
+  background: white; border: 1px solid var(--border);
+  border-radius: 24px; padding: 40px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.06);
+}
+.contact-form-wrap h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 900; margin-bottom: 8px;
+}
+.contact-form-wrap > p { font-size: 14px; color: var(--mid); margin-bottom: 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--dark); margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 13px 16px;
+  border: 1px solid var(--border); border-radius: 10px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif;
+  color: var(--dark); background: var(--surface-alt);
+  transition: border-color .2s;
+  outline: none; resize: vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--green); background: white; }
+.form-submit {
+  width: 100%; background: var(--green); color: white;
+  border: none; padding: 16px; border-radius: 12px;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all .2s;
+}
+.form-submit:hover { background: var(--green-d); }
+.form-success {
+  display: none; text-align: center; padding: 32px;
+  color: var(--green); font-weight: 600; font-size: 16px;
+}
+.form-success .tick { font-size: 48px; margin-bottom: 12px; }
+
+/* =========================================
+   FOOTER (ALL PAGES)
+   ========================================= */
+footer {
+  background: #0a1f10; color: white;
+  padding: 72px 5% 32px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 60px;
+  max-width: 1140px; margin: 0 auto;
+  padding-bottom: 60px;
+}
+.footer-brand h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--green-m); margin-bottom: 12px;
+}
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,.45); line-height: 1.75; margin-bottom: 24px; }
+.footer-col h4 {
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: .1em; color: rgba(255,255,255,.4);
+  margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col a {
+  color: rgba(255,255,255,.6); text-decoration: none;
+  font-size: 14px; cursor: pointer; transition: color .2s;
+}
+.footer-col a:hover { color: var(--green-m); }
+.footer-contact-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: rgba(255,255,255,.6); margin-bottom: 12px;
+}
+.footer-contact-item::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--green-m); border-radius: 50%;
+  flex-shrink: 0; margin-top: 6px;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding-top: 28px; margin: 0 auto;
+  max-width: 1140px;
+  display: flex; justify-content: space-between;
+  align-items: center; font-size: 13px;
+  color: rgba(255,255,255,.3);
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================= */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; padding-top: 100px; }
+  .hero-visual { display: none; }
+  .quick-inner { grid-template-columns: 1fr; transform: none; padding: 24px 0; }
+  .home-about-inner { grid-template-columns: 1fr; gap: 32px; }
+  .programs-preview-grid { grid-template-columns: 1fr; }
+  .prog-preview-card.active-prog { grid-column: 1; }
+  .impact-counters { grid-template-columns: repeat(2,1fr); }
+  .goal-banner { flex-direction: column; gap: 24px; text-align: center; }
+  .about-story { grid-template-columns: 1fr; }
+  .prog-card-full { grid-template-columns: 1fr; }
+  .prog-card-full.reverse { direction: ltr; }
+  .impact-big-grid { grid-template-columns: repeat(2,1fr); }
+  .achievements-grid { grid-template-columns: 1fr; }
+  .goal-callout { flex-direction: column; gap: 20px; padding: 40px 32px; }
+  .involve-options { grid-template-columns: 1fr; }
+  .partner-grid { grid-template-columns: 1fr; }
+  .donate-layout { grid-template-columns: 1fr; }
+  .donate-card-wrap { position: static; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hamburger { display: block; }
+  .nav-links, .nav-donate { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 70px; left: 0; right: 0;
+    background: white; padding: 20px 5%;
+    border-bottom: 1px solid var(--border);
+    gap: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.1);
+  }
+  .nav-links.open + .nav-donate { display: block; position: absolute; top: 220px; left: 5%; }
+  .form-row { grid-template-columns: 1fr; }
+  .prog-features { grid-template-columns: 1fr; }
+  .approach-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav id="navbar">
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-mark">K</div>
+    <div class="logo-words">
+      <div class="logo-name">Kindle Life Hub</div>
+      <div class="logo-sub">Uganda</div>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home')" data-page="home">Home</a></li>
+    <li><a onclick="showPage('about')" data-page="about">About</a></li>
+    <li><a onclick="showPage('programs')" data-page="programs">Programs</a></li>
+    <li><a onclick="showPage('impact')" data-page="impact">Impact</a></li>
+    <li><a onclick="showPage('involve')" data-page="involve">Get Involved</a></li>
+    <li><a onclick="showPage('contact')" data-page="contact">Contact</a></li>
+  </ul>
+  <button class="nav-donate" onclick="showPage('donate')">Donate Now</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- ============================================================
+     HOME PAGE
+     ============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Bugalo Village, Butaleja District · Uganda</div>
+      <h1>Empowering Communities.<br><em>Transforming Lives.</em></h1>
+      <p class="hero-p">Kindle Life Hub Uganda is a registered community-based organization dedicated to improving the livelihoods and wellbeing of vulnerable communities across Uganda — beginning with early childhood education in Bugalo Village.</p>
+      <div class="hero-actions">
+        <button class="btn btn-amber" onclick="showPage('donate')">Support Our Mission →</button>
+        <button class="btn btn-outline-white" onclick="showPage('programs')">Our Programs</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">1</div>
+          <div class="hero-stat-lbl">Active Nursery School</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5+</div>
+          <div class="hero-stat-lbl">Development Programs</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">CBO</div>
+          <div class="hero-stat-lbl">Registered in Uganda</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-card hv-1">
+        <div class="hv-1-num">120+</div>
+        <div class="hv-1-lbl">Volunteer hours<br>&amp; counting</div>
+      </div>
+      <div class="hv-card hv-2">🌱</div>
+      <div class="hv-card hv-3">📍 Mbale, Uganda</div>
+      <div class="hv-card hv-4">
+        <strong>Based In</strong>
+        Mbale, Eastern Uganda
+      </div>
+      <div class="hv-card hv-5">
+        <span class="hv-badge">🏫 Nursery School Active</span>
+        <span class="hv-badge">🤝 Community Led</span>
+        <span class="hv-badge">🌍 Registered CBO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions -->
+  <div class="quick-strip">
+    <div class="quick-inner">
+      <div class="qa-card" onclick="showPage('involve')">
+        <div class="qa-icon qa-ig">🙋</div>
+        <div>
+          <h3>Become a Volunteer</h3>
+          <p>Offer your time, skills, and expertise to support our programs and community work.</p>
+        </div>
+      </div>
+      <div class="qa-card" onclick="showPage('involve')">
+        <div class="qa-icon qa-ia">💰</div>
+        <div>
+          <h3>Quick Fundraising</h3>
+          <p>Start a fundraiser and rally your network for education and livelihoods.</p>
+        </div>
+      </div>
+      <div class="qa-card" onclick="showPage('donate')">
+        <div class="qa-icon qa-ib">💝</div>
+        <div>
+          <h3>Start Donating</h3>
+          <p>Every contribution, big or small, creates meaningful impact in Uganda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Preview -->
+  <div class="home-about">
+    <div class="home-about-inner">
+      <div>
+        <div class="about-card-big">
+          <div class="about-quote">"A resilient and empowered society where every individual has the opportunity to reach their full potential."</div>
+          <div class="about-quote-src">— Our Vision, Kindle Life Hub Uganda</div>
+        </div>
+        <div class="about-minis">
+          <div class="about-mini">
+            <h4>Our Mission</h4>
+            <p>Empower vulnerable communities through education, sustainable livelihoods, and community-driven development.</p>
+          </div>
+          <div class="about-mini">
+            <h4>Our Base</h4>
+            <p>Registered CBO based in Mbale, Uganda. Currently active in Bugalo Village, Butaleja District.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="tag tag-green">About Us</span>
+        <h2 class="section-title">Rooted in Community.<br>Driven by Purpose.</h2>
+        <p class="section-desc">Kindle Life Hub Uganda is a registered community-based organization dedicated to sustainable, community-led development. We partner with local communities to identify challenges and build practical, long-lasting solutions that create real, lasting change.</p>
+        <div class="value-pills">
+          <span class="pill">Community Participation</span>
+          <span class="pill">Sustainability</span>
+          <span class="pill">Inclusiveness</span>
+          <span class="pill">Gender Equality</span>
+          <span class="pill">Local Leadership</span>
+        </div>
+        <div style="margin-top:32px;">
+          <button class="btn btn-outline-green" onclick="showPage('about')">Learn More About Us →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Programs Preview -->
+  <section class="section" style="background:white;">
+    <div class="container">
+      <div style="text-align:center; max-width:620px; margin:0 auto 56px;">
+        <span class="tag tag-green">Our Programs</span>
+        <h2 class="section-title">Integrated Community Development</h2>
+        <p class="section-desc" style="margin:0 auto;">Holistic programs built around education, livelihoods, health, and sustainability — with gender equality at the core.</p>
+      </div>
+      <div class="programs-preview-grid">
+        <div class="prog-preview-card active-prog" onclick="showPage('programs')">
+          <span class="active-badge">Active Now</span>
+          <h3 class="prog-title" style="font-size:24px; font-family:'Playfair Display',serif;">Early Childhood Education</h3>
+          <p class="prog-desc">Our flagship program: a nursery school in Bugalo Village providing quality early learning to children from underserved families in a safe, nurturing environment.</p>
+        </div>
+        <div class="prog-preview-card" onclick="showPage('programs')">
+          <div class="prog-icon">👩‍💼</div>
+          <h3 class="prog-title">Youth &amp; Women Empowerment</h3>
+          <p class="prog-desc">Leadership development, entrepreneurship, and economic empowerment for youth and women.</p>
+        </div>
+        <div class="prog-preview-card" onclick="showPage('programs')">
+          <div class="prog-icon">🌾</div>
+          <h3 class="prog-title">Agriculture &amp; Livelihoods</h3>
+          <p class="prog-desc">Climate-smart agriculture and income-generating activities for resilient families.</p>
+        </div>
+        <div class="prog-preview-card" onclick="showPage('programs')">
+          <div class="prog-icon">💊</div>
+          <h3 class="prog-title">Health &amp; Wellbeing</h3>
+          <p class="prog-desc">Community health awareness and disease prevention outreach.</p>
+        </div>
+        <div class="prog-preview-card" onclick="showPage('programs')">
+          <div class="prog-icon">🌍</div>
+          <h3 class="prog-title">Climate &amp; Environment</h3>
+          <p class="prog-desc">Conservation, climate adaptation, and sustainable resource management.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:40px;">
+        <button class="btn btn-green" onclick="showPage('programs')">View All Programs →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Strip -->
+  <section class="impact-strip">
+    <div class="container" style="text-align:center;">
+      <span class="tag tag-white">Our Impact</span>
+      <h2 class="section-title" style="color:white;">Making a Difference,<br>One Community at a Time</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,.6); margin:0 auto;">Though at the early stages of our journey, Kindle Life Hub Uganda is already creating real, meaningful change in Bugalo Village.</p>
+    </div>
+    <div class="container" style="margin-top:0;">
+      <div class="impact-counters">
+        <div class="ic-card">
+          <div class="ic-num">1</div>
+          <div class="ic-lbl">Nursery School Established</div>
+        </div>
+        <div class="ic-card">
+          <div class="ic-num">∞</div>
+          <div class="ic-lbl">Families Reached</div>
+        </div>
+        <div class="ic-card">
+          <div class="ic-num">5+</div>
+          <div class="ic-lbl">Active Programs</div>
+        </div>
+        <div class="ic-card">
+          <div class="ic-num">2024</div>
+          <div class="ic-lbl">Year Founded</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Goal Banner -->
+  <section class="section" style="background:var(--surface-alt);">
+    <div class="goal-banner">
+      <div class="goal-icon">🎯</div>
+      <div class="goal-text">
+        <h3>"Improving Access to Quality Early Childhood Education in Bugalo Village, Butaleja District."</h3>
+        <p>This is our current program goal — and every donation, partnership, and volunteer hour moves us closer to making it a reality for every child in the community.</p>
+        <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-green" onclick="showPage('donate')">Donate Today</button>
+          <button class="btn btn-outline-green" onclick="showPage('involve')">Get Involved</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Kindle Life Hub Uganda</h3>
+        <p>Empowering communities through education, sustainable livelihoods, and community-driven development. Based in Mbale, Uganda.</p>
+        <button class="btn btn-amber" style="font-size:13px; padding:10px 20px;" onclick="showPage('donate')">Donate Now</button>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('programs')">Programs</a></li>
+          <li><a onclick="showPage('impact')">Our Impact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a onclick="showPage('involve')">Volunteer</a></li>
+          <li><a onclick="showPage('involve')">Partner With Us</a></li>
+          <li><a onclick="showPage('involve')">Sponsor a Child</a></li>
+          <li><a onclick="showPage('donate')">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">kindlelifehubug@mail.com</div>
+        <div class="footer-contact-item">Mbale, Uganda</div>
+        <div class="footer-contact-item">Bugalo Village, Butaleja District</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Kindle Life Hub Uganda. All rights reserved.</span>
+      <span style="font-style:italic; color:rgba(255,255,255,.3);">Empowering Communities. Transforming Lives.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     ABOUT PAGE
+     ============================================================ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-inner">
+      <span class="tag tag-white">About Us</span>
+      <h1>Rooted in Community.<br>Built on Purpose.</h1>
+      <p>Kindle Life Hub Uganda is a registered community-based organization committed to improving livelihoods and wellbeing across Uganda through sustainable, community-led initiatives.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="about-story">
+      <div class="about-body">
+        <span class="tag tag-green">Our Story</span>
+        <h3>Who We Are</h3>
+        <p>Kindle Life Hub Uganda is a registered community-based organization based in Mbale, Uganda. We are dedicated to improving the livelihoods and wellbeing of vulnerable populations through sustainable, community-led initiatives.</p>
+        <p>Our work is rooted in genuine partnership with local communities — listening to understand challenges, then co-creating practical, long-lasting solutions that truly serve people's needs.</p>
+        <h3 style="margin-top:36px;">Our Current Outreach</h3>
+        <p>We are currently implementing our first community outreach program in Bugalo Village, Butaleja District. Through close collaboration with residents, we are addressing key social and economic challenges affecting families — beginning with access to quality early childhood education.</p>
+        <div class="approach-grid">
+          <div class="approach-item">
+            <h4>🤝 Community Partnership</h4>
+            <p>Every program is designed with — not just for — the communities we serve.</p>
+          </div>
+          <div class="approach-item">
+            <h4>♻️ Sustainability Focus</h4>
+            <p>We build programs that communities can own and sustain long after our involvement.</p>
+          </div>
+          <div class="approach-item">
+            <h4>⚖️ Gender Equality</h4>
+            <p>All programs actively promote the equal participation of women and girls.</p>
+          </div>
+          <div class="approach-item">
+            <h4>🌍 Holistic Approach</h4>
+            <p>We address the interconnected roots of poverty rather than isolated symptoms.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="mv-cards">
+          <div class="mv-card">
+            <div class="mv-card-head">
+              <div class="mv-dot mv-dot-g">🎯</div>
+              <h4>Our Mission</h4>
+            </div>
+            <p>To empower vulnerable communities through education, sustainable livelihoods, and community-driven development initiatives that create lasting positive change.</p>
+          </div>
+          <div class="mv-card">
+            <div class="mv-card-head">
+              <div class="mv-dot mv-dot-a">🌟</div>
+              <h4>Our Vision</h4>
+            </div>
+            <p>A resilient and empowered society where every individual has the opportunity to reach their full potential, regardless of background or circumstance.</p>
+          </div>
+          <div class="mv-card" style="background:var(--green); border-color:var(--green);">
+            <div class="mv-card-head">
+              <div class="mv-dot" style="background:rgba(255,255,255,.15);">💡</div>
+              <h4 style="color:rgba(255,255,255,.7);">Our Approach</h4>
+            </div>
+            <p style="color:rgba(255,255,255,.8);">We believe lasting change comes from within communities. Our role is to listen, support, and walk alongside — never to impose solutions from the outside.</p>
+          </div>
+        </div>
+        <div style="margin-top:24px; text-align:center;">
+          <button class="btn btn-amber" onclick="showPage('programs')">Explore Our Programs →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--green); padding:80px 5%;">
+    <div class="container" style="text-align:center;">
+      <h2 class="section-title" style="color:white;">Our Core Values</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,.7); margin:0 auto 48px;">These values guide every decision we make and every program we design.</p>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+        <div style="background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:32px 20px;">
+          <div style="font-size:36px; margin-bottom:14px;">🤝</div>
+          <h4 style="color:white; font-family:'Playfair Display',serif; font-size:17px; margin-bottom:8px;">Community Participation</h4>
+          <p style="color:rgba(255,255,255,.6); font-size:13px; line-height:1.6;">People are the architects of their own change.</p>
+        </div>
+        <div style="background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:32px 20px;">
+          <div style="font-size:36px; margin-bottom:14px;">🌱</div>
+          <h4 style="color:white; font-family:'Playfair Display',serif; font-size:17px; margin-bottom:8px;">Sustainability</h4>
+          <p style="color:rgba(255,255,255,.6); font-size:13px; line-height:1.6;">Solutions that outlast our presence and grow over time.</p>
+        </div>
+        <div style="background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:32px 20px;">
+          <div style="font-size:36px; margin-bottom:14px;">🌈</div>
+          <h4 style="color:white; font-family:'Playfair Display',serif; font-size:17px; margin-bottom:8px;">Inclusiveness</h4>
+          <p style="color:rgba(255,255,255,.6); font-size:13px; line-height:1.6;">Every voice matters, every person counts.</p>
+        </div>
+        <div style="background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:32px 20px;">
+          <div style="font-size:36px; margin-bottom:14px;">⚖️</div>
+          <h4 style="color:white; font-family:'Playfair Display',serif; font-size:17px; margin-bottom:8px;">Gender Equality</h4>
+          <p style="color:rgba(255,255,255,.6); font-size:13px; line-height:1.6;">Equal opportunity and respect for all, regardless of gender.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Kindle Life Hub Uganda</h3>
+        <p>Empowering communities through education, sustainable livelihoods, and community-driven development. Based in Mbale, Uganda.</p>
+        <button class="btn btn-amber" style="font-size:13px; padding:10px 20px;" onclick="showPage('donate')">Donate Now</button>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('programs')">Programs</a></li>
+          <li><a onclick="showPage('impact')">Our Impact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a onclick="showPage('involve')">Volunteer</a></li>
+          <li><a onclick="showPage('involve')">Partner With Us</a></li>
+          <li><a onclick="showPage('involve')">Sponsor a Child</a></li>
+          <li><a onclick="showPage('donate')">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">kindlelifehubug@mail.com</div>
+        <div class="footer-contact-item">Mbale, Uganda</div>
+        <div class="footer-contact-item">Bugalo Village, Butaleja District</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Kindle Life Hub Uganda. All rights reserved.</span>
+      <span style="font-style:italic; color:rgba(255,255,255,.3);">Empowering Communities. Transforming Lives.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PROGRAMS PAGE
+     ============================================================ -->
+<div class="page" id="page-programs">
+  <div class="programs-hero" style="position:relative; overflow:hidden;">
+    <div style="position:absolute; top:-100px; right:-100px; width:500px; height:500px; background:rgba(255,255,255,.03); border-radius:50%;"></div>
+    <div class="programs-hero-inner">
+      <span class="tag tag-white">Our Programs</span>
+      <h1>Integrated Programs<br>for Real Change</h1>
+      <p>Kindle Life Hub Uganda implements holistic, community-centred programs that address education, livelihoods, health, and climate — with gender equality and sustainability embedded in everything we do.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="programs-full">
+      <!-- Program 1: Education (Featured) -->
+      <div class="prog-card-full featured-prog">
+        <div class="prog-sidebar">
+          <div class="prog-big-icon">🏫</div>
+          <span class="active-badge" style="display:inline-block; margin-bottom:12px;">Active Program</span>
+          <h3>Early Childhood Education</h3>
+          <p>Currently running in Bugalo Village, Butaleja District</p>
+        </div>
+        <div class="prog-body">
+          <span class="tag tag-amber">Flagship Program</span>
+          <h2>Early Childhood Education</h2>
+          <p>Our first and current flagship program operates a nursery school in Bugalo Village, Butaleja District. We believe that the foundation for a child's future begins in their earliest years, and every child deserves access to quality early learning — regardless of family income or location.</p>
+          <p>The school provides young children with a safe, nurturing environment where they can develop cognitively, socially, and emotionally. We work closely with parents to extend learning beyond the classroom and into the home.</p>
+          <ul class="prog-features">
+            <li>Safe &amp; supportive learning environment</li>
+            <li>Early childhood development focus</li>
+            <li>Support for children from underserved families</li>
+            <li>Parent engagement &amp; education sessions</li>
+            <li>Qualified, caring teaching staff</li>
+            <li>Nutritional support initiatives</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Program 2 -->
+      <div class="prog-card-full reverse">
+        <div class="prog-sidebar">
+          <div class="prog-big-icon">👩‍💼</div>
+          <h3>Youth &amp; Women Empowerment</h3>
+          <p>Building the leaders of tomorrow, today</p>
+        </div>
+        <div class="prog-body">
+          <span class="tag tag-green">Empowerment</span>
+          <h2>Youth &amp; Women Empowerment</h2>
+          <p>We believe that sustainable community development is impossible without the full and equal participation of women and youth. Our empowerment program creates pathways for young people and women to develop leadership skills, build businesses, and access economic opportunities.</p>
+          <p>Through mentorship, skills training, and access to networks, we help break cycles of poverty and open new possibilities for the next generation of community leaders.</p>
+          <ul class="prog-features">
+            <li>Leadership development workshops</li>
+            <li>Entrepreneurship training</li>
+            <li>Economic empowerment initiatives</li>
+            <li>Mentorship &amp; networking opportunities</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Program 3 -->
+      <div class="prog-card-full">
+        <div class="prog-sidebar">
+          <div class="prog-big-icon">🌾</div>
+          <h3>Agriculture &amp; Livelihoods</h3>
+          <p>Building food security &amp; income resilience</p>
+        </div>
+        <div class="prog-body">
+          <span class="tag tag-green">Livelihoods</span>
+          <h2>Agriculture &amp; Livelihoods</h2>
+          <p>Food insecurity and lack of stable income remain among the greatest challenges facing families in our target communities. Our agriculture and livelihoods program promotes climate-smart farming techniques, income diversification, and market access to help families build economic resilience.</p>
+          <p>We work with small-scale farmers — particularly women — to improve yields, reduce post-harvest losses, and access better markets.</p>
+          <ul class="prog-features">
+            <li>Climate-smart agriculture training</li>
+            <li>Income-generating activities</li>
+            <li>Food security initiatives</li>
+            <li>Market linkages &amp; value chains</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Program 4 -->
+      <div class="prog-card-full reverse">
+        <div class="prog-sidebar">
+          <div class="prog-big-icon">💊</div>
+          <h3>Health &amp; Community Wellbeing</h3>
+          <p>Healthier communities, stronger futures</p>
+        </div>
+        <div class="prog-body">
+          <span class="tag tag-green">Health</span>
+          <h2>Health &amp; Community Wellbeing</h2>
+          <p>Good health is the foundation on which all other development depends. Our health program works to raise awareness, prevent disease, and connect communities with essential health services — reaching the most underserved households.</p>
+          <p>We focus on maternal health, child nutrition, hygiene education, and disease prevention through community health outreach and capacity building for local health volunteers.</p>
+          <ul class="prog-features">
+            <li>Health awareness campaigns</li>
+            <li>Disease prevention initiatives</li>
+            <li>Community outreach services</li>
+            <li>Maternal &amp; child health support</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Program 5 -->
+      <div class="prog-card-full">
+        <div class="prog-sidebar">
+          <div class="prog-big-icon">🌍</div>
+          <h3>Climate &amp; Environment</h3>
+          <p>Protecting the environment for future generations</p>
+        </div>
+        <div class="prog-body">
+          <span class="tag tag-green">Environment</span>
+          <h2>Climate Change &amp; Environmental Sustainability</h2>
+          <p>Climate change is not a distant threat for Uganda's rural communities — it is an immediate and daily reality. Our environmental program supports communities to adapt to climate change, protect natural resources, and build sustainable relationships with their environment.</p>
+          <p>From tree planting and soil conservation to community education on climate adaptation, we help communities become stewards of the natural systems they depend on.</p>
+          <ul class="prog-features">
+            <li>Environmental conservation projects</li>
+            <li>Climate adaptation practices</li>
+            <li>Sustainable resource management</li>
+            <li>Community environmental education</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--dark); padding:64px 5%;">
+    <div class="container" style="text-align:center;">
+      <h2 class="section-title" style="color:white;">Cross-Cutting Approach</h2>
+      <p style="color:rgba(255,255,255,.65); font-size:16px; line-height:1.75; max-width:620px; margin:0 auto 48px;">All our programs integrate gender equality, sustainability, and community participation as non-negotiables — not afterthoughts.</p>
+      <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); color:white; padding:12px 24px; border-radius:50px; font-size:14px;">⚖️ Gender Equality</span>
+        <span style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); color:white; padding:12px 24px; border-radius:50px; font-size:14px;">♻️ Sustainability</span>
+        <span style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); color:white; padding:12px 24px; border-radius:50px; font-size:14px;">🤝 Community Participation</span>
+        <span style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); color:white; padding:12px 24px; border-radius:50px; font-size:14px;">📊 Evidence-Based</span>
+      </div>
+      <div style="margin-top:40px;">
+        <button class="btn btn-amber" onclick="showPage('donate')">Support These Programs →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Kindle Life Hub Uganda</h3>
+        <p>Empowering communities through education, sustainable livelihoods, and community-driven development. Based in Mbale, Uganda.</p>
+        <button class="btn btn-amber" style="font-size:13px; padding:10px 20px;" onclick="showPage('donate')">Donate Now</button>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('programs')">Programs</a></li>
+          <li><a onclick="showPage('impact')">Our Impact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a onclick="showPage('involve')">Volunteer</a></li>
+          <li><a onclick="showPage('involve')">Partner With Us</a></li>
+          <li><a onclick="showPage('involve')">Sponsor a Child</a></li>
+          <li><a onclick="showPage('donate')">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">kindlelifehubug@mail.com</div>
+        <div class="footer-contact-item">Mbale, Uganda</div>
+        <div class="footer-contact-item">Bugalo Village, Butaleja District</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Kindle Life Hub Uganda. All rights reserved.</span>
+      <span style="font-style:italic; color:rgba(255,255,255,.3);">Empowering Communities. Transforming Lives.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     IMPACT PAGE
+     ============================================================ -->
+<div class="page" id="page-impact">
+  <div class="impact-hero">
+    <span class="tag tag-white">Our Impact</span>
+    <h1>Real Change.<br>Measurable Results.</h1>
+    <p>Though we are at the early stages of our journey, Kindle Life Hub Uganda is already creating meaningful, lasting impact in Bugalo Village and beyond. Here is what we have achieved so far.</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="text-align:center; margin-bottom:56px;">
+      <span class="tag tag-green">By the Numbers</span>
+      <h2 class="section-title">Impact So Far</h2>
+    </div>
+    <div class="impact-big-grid">
+      <div class="impact-big-card">
+        <div class="impact-big-num">1</div>
+        <div class="impact-big-lbl">Nursery School Established</div>
+      </div>
+      <div class="impact-big-card">
+        <div class="impact-big-num">5+</div>
+        <div class="impact-big-lbl">Active Development Programs</div>
+      </div>
+      <div class="impact-big-card">
+        <div class="impact-big-num">100%</div>
+        <div class="impact-big-lbl">Community-Led Approach</div>
+      </div>
+      <div class="impact-big-card">
+        <div class="impact-big-num">∞</div>
+        <div class="impact-big-lbl">Potential for Growth</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface-alt); padding-top:0;">
+    <div class="achievements-section">
+      <span class="tag tag-green">Key Achievements</span>
+      <h2 class="section-title">What We Have Accomplished</h2>
+      <p class="section-desc">Every milestone represents real children, families, and community members whose lives are changing for the better.</p>
+      <div class="achievements-grid">
+        <div class="ach-card">
+          <div class="ach-check">✓</div>
+          <div>
+            <h4>Nursery School Established</h4>
+            <p>We have successfully established and are operating a community-based nursery school in Bugalo Village, Butaleja District — providing children with their first formal learning experiences.</p>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-check">✓</div>
+          <div>
+            <h4>Increased Access to Education</h4>
+            <p>Children from underserved families in Bugalo Village now have access to quality early childhood education that was previously unavailable in their area.</p>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-check">✓</div>
+          <div>
+            <h4>Community Involvement Strengthened</h4>
+            <p>We have built meaningful relationships with community members, parents, and local leaders who are now active participants in driving child development in their village.</p>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-check">✓</div>
+          <div>
+            <h4>Vulnerable Families Supported</h4>
+            <p>Families who could not previously access or afford early education for their children are now benefitting directly from our programs and community support structures.</p>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-check">✓</div>
+          <div>
+            <h4>Registered CBO Status Achieved</h4>
+            <p>Kindle Life Hub Uganda is formally registered as a community-based organization, giving us the legal standing to partner, receive funding, and scale our work.</p>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-check">✓</div>
+          <div>
+            <h4>Multi-Sector Program Framework Built</h4>
+            <p>We have developed a comprehensive program framework spanning education, health, livelihoods, empowerment, and environment — ready to implement as resources grow.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="goal-callout">
+        <div class="goal-callout-icon">🎯</div>
+        <div class="goal-callout-text">
+          <h3>Our Program Goal</h3>
+          <p>"Improving Access to Quality Early Childhood Education in Bugalo Village, Butaleja District." — We are committed to expanding our reach and deepening our impact in the years ahead. With your support, we can serve more children, more families, and more communities.</p>
+          <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-white" onclick="showPage('donate')">Donate to Our Mission</button>
+            <button class="btn btn-outline-white" onclick="showPage('contact')">Partner With Us</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Kindle Life Hub Uganda</h3>
+        <p>Empowering communities through education, sustainable livelihoods, and community-driven development. Based in Mbale, Uganda.</p>
+        <button class="btn btn-amber" style="font-size:13px; padding:10px 20px;" onclick="showPage('donate')">Donate Now</button>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('programs')">Programs</a></li>
+          <li><a onclick="showPage('impact')">Our Impact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a onclick="showPage('involve')">Volunteer</a></li>
+          <li><a onclick="showPage('involve')">Partner With Us</a></li>
+          <li><a onclick="showPage('involve')">Sponsor a Child</a></li>
+          <li><a onclick="showPage('donate')">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">kindlelifehubug@mail.com</div>
+        <div class="footer-contact-item">Mbale, Uganda</div>
+        <div class="footer-contact-item">Bugalo Village, Butaleja District</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Kindle Life Hub Uganda. All rights reserved.</span>
+      <span style="font-style:italic; color:rgba(255,255,255,.3);">Empowering Communities. Transforming Lives.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     GET INVOLVED PAGE
+     ============================================================ -->
+<div class="page" id="page-involve">
+  <div class="involve-hero">
+    <span class="tag tag-white">Get Involved</span>
+    <h1>Be Part of<br>the Change.</h1>
+    <p>There are many ways to support Kindle Life Hub Uganda — whether through your time, expertise, resources, or networks. Every form of involvement creates real impact in communities that need it most.</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="text-align:center; margin-bottom:56px;">
+      <span class="tag tag-green">How to Help</span>
+      <h2 class="section-title">Choose How You Want to Get Involved</h2>
+    </div>
+    <div class="involve-options">
+      <div class="involve-opt">
+        <div class="involve-opt-icon">🙋</div>
+        <h3>Volunteer</h3>
+        <p>Support our programs directly by offering your time, skills, and expertise. Whether you are a teacher, health worker, farmer, or simply someone who cares — we have a role for you.</p>
+        <button class="btn btn-green" onclick="showPage('contact')">Get in Touch →</button>
+      </div>
+      <div class="involve-opt">
+        <div class="involve-opt-icon">🤝</div>
+        <h3>Partner With Us</h3>
+        <p>We welcome partnerships with NGOs, donors, government bodies, and institutions aligned with our mission to empower communities and transform lives across Uganda.</p>
+        <button class="btn btn-green" onclick="showPage('contact')">Enquire Now →</button>
+      </div>
+      <div class="involve-opt">
+        <div class="involve-opt-icon">👧</div>
+        <h3>Sponsor a Child</h3>
+        <p>Help provide access to education, nutrition, and support for a child who would otherwise go without. Your sponsorship changes a life — and creates a ripple effect through families and communities.</p>
+        <button class="btn btn-amber" onclick="showPage('donate')">Start Sponsoring →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-section">
+    <div class="partner-inner">
+      <div style="max-width:620px; margin-bottom:48px;">
+        <span class="tag tag-green">Partnerships</span>
+        <h2 class="section-title">Why Partner With Us?</h2>
+        <p class="section-desc">We are building meaningful, values-aligned partnerships with organisations who share our commitment to community-led, sustainable development in Uganda.</p>
+      </div>
+      <div class="partner-grid">
+        <div class="partner-card">
+          <h4>🌍 Local Knowledge</h4>
+          <p>Deep roots in Ugandan communities give us unmatched insight into real needs and effective solutions. We do not impose — we co-create.</p>
+        </div>
+        <div class="partner-card">
+          <h4>📊 Accountable Impact</h4>
+          <p>We are committed to transparency and accountability. Partners can trust that every shilling and hour of engagement is directed toward real community benefit.</p>
+        </div>
+        <div class="partner-card">
+          <h4>🔗 Collaborative Approach</h4>
+          <p>We see partnerships as genuine, two-way relationships. We bring community access and trust — partners bring skills, resources, and reach.</p>
+        </div>
+        <div class="partner-card">
+          <h4>🌱 Scalable Programs</h4>
+          <p>Our programs are designed to grow. A strong partnership today can mean hundreds of additional beneficiaries in the next phase of our development.</p>
+        </div>
+        <div class="partner-card">
+          <h4>⚖️ Values Alignment</h4>
+          <p>We work with partners who believe in gender equality, community participation, and long-term sustainability — not just short-term project metrics.</p>
+        </div>
+        <div class="partner-card">
+          <h4>📬 Open Communication</h4>
+          <p>We keep our partners closely informed and involved in program progress through regular updates, reports, and site visits where possible.</p>
+        </div>
+      </div>
+      <div style="margin-top:40px; text-align:center;">
+        <button class="btn btn-green" onclick="showPage('contact')">Start a Partnership Conversation →</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:linear-gradient(135deg, var(--green-d), var(--green)); padding:80px 5%;">
+    <div class="container" style="text-align:center;">
+      <h2 class="section-title" style="color:white;">Together, We Can Transform Lives</h2>
+      <p style="color:rgba(255,255,255,.72); font-size:16px; max-width:580px; margin:0 auto 40px; line-height:1.75;">Every volunteer hour. Every partnership. Every sponsorship. Every donation. Together, they build stronger, more resilient communities — one child, one family, one village at a time.</p>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-amber" onclick="showPage('donate')">Donate Now</button>
+        <button class="btn btn-outline-white" onclick="showPage('contact')">Contact Us</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Kindle Life Hub Uganda</h3>
+        <p>Empowering communities through education, sustainable livelihoods, and community-driven development. Based in Mbale, Uganda.</p>
+        <button class="btn btn-amber" style="font-size:13px; padding:10px 20px;" onclick="showPage('donate')">Donate Now</button>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('programs')">Programs</a></li>
+          <li><a onclick="showPage('impact')">Our Impact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a onclick="showPage('involve')">Volunteer</a></li>
+          <li><a onclick="showPage('involve')">Partner With Us</a></li>
+          <li><a onclick="showPage('involve')">Sponsor a Child</a></li>
+          <li><a onclick="showPage('donate')">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">kindlelifehubug@mail.com</div>
+        <div class="footer-contact-item">Mbale, Uganda</div>
+        <div class="footer-contact-item">Bugalo Village, Butaleja District</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Kindle Life Hub Uganda. All rights reserved.</span>
+      <span style="font-style:italic; color:rgba(255,255,255,.3);">Empowering Communities. Transforming Lives.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     DONATE PAGE
+     ============================================================ -->
+<div class="page" id="page-donate">
+  <div class="donate-hero">
+    <span class="tag tag-white">Donate</span>
+    <h1>Your Donation<br>Means Another Smile.</h1>
+    <p>Every contribution — however large or small — directly supports early childhood education, community development, and lasting change in Bugalo Village and beyond.</p>
+  </div>
+
+  <section class="section">
+    <div class="donate-layout">
+      <div class="donate-why">
+        <span class="tag tag-green">Why Donate?</span>
+        <h3>Support Work That Truly Matters</h3>
+        <p>Kindle Life Hub Uganda is a lean, community-rooted organisation. When you donate, your contribution goes directly to the programs and people who need it most — not to overhead and bureaucracy.</p>
+        <div class="donate-reasons">
+          <div class="reason">
+            <div class="reason-icon">🏫</div>
+            <div>
+              <h4>Support Early Childhood Education</h4>
+              <p>Your donation keeps our nursery school running and helps more children in Bugalo Village access quality early learning.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <div class="reason-icon">👨‍👩‍👧</div>
+            <div>
+              <h4>Empower Vulnerable Families</h4>
+              <p>Help us reach more families with the livelihoods, health, and empowerment programs they need to build stable, dignified lives.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <div class="reason-icon">🌱</div>
+            <div>
+              <h4>Build Sustainable Community Programs</h4>
+              <p>Your investment creates systems and capacities that outlast our projects — giving communities the tools to sustain their own development.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <div class="reason-icon">👧</div>
+            <div>
+              <h4>Change a Child's Future</h4>
+              <p>A quality early education changes everything. Help us give every child in Bugalo Village the start they deserve.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="donate-card-wrap">
+        <h3>Make a Donation</h3>
+        <p>Transfer directly to our account. Every shilling reaches the community.</p>
+        <div class="bank-table">
+          <div class="bank-row">
+            <span class="bank-key">Account Name</span>
+            <span class="bank-val">KINDLE LIFE HUB UG LIMITED</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-key">Account Number</span>
+            <span class="bank-val">1080000021345</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-key">Location</span>
+            <span class="bank-val">Mbale, Uganda</span>
+          </div>
+        </div>
+        <button class="copy-btn" id="copyBtn" onclick="copyDetails()">📋 Copy Bank Details</button>
+        <div style="border-top:1px solid var(--border); padding-top:20px; margin-top:4px;">
+          <p style="font-size:14px; font-weight:600; margin-bottom:12px;">Also get in touch to donate</p>
+          <button class="btn btn-outline-green" style="width:100%; justify-content:center; margin-bottom:10px;" onclick="showPage('contact')">📧 Contact Us Directly</button>
+        </div>
+        <p class="donate-note">For partnerships, major gifts, or in-kind donations, please contact us directly. We are always happy to discuss how your support can make the greatest difference.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--dark); padding:80px 5%;">
+    <div class="container" style="text-align:center;">
+      <h2 class="section-title" style="color:white;">Your Donation at Work</h2>
+      <p style="color:rgba(255,255,255,.6); max-width:580px; margin:0 auto 48px; font-size:15px; line-height:1.75;">Here is what even a small donation can make possible in Bugalo Village.</p>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:800px; margin:0 auto;">
+        <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:32px 20px;">
+          <div style="font-size:36px; margin-bottom:12px;">📚</div>
+          <div style="font-family:'Playfair Display',serif; font-size:28px; color:var(--green-m); font-weight:900;">UGX 10k</div>
+          <p style="color:rgba(255,255,255,.6); font-size:13px; margin-top:8px; line-height:1.6;">Can provide learning materials for one child for a week</p>
+        </div>
+        <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:32px 20px;">
+          <div style="font-size:36px; margin-bottom:12px;">🍽️</div>
+          <div style="font-family:'Playfair Display',serif; font-size:28px; color:var(--green-m); font-weight:900;">UGX 50k</div>
+          <p style="color:rgba(255,255,255,.6); font-size:13px; margin-top:8px; line-height:1.6;">Can support a month of nutritional support for one child</p>
+        </div>
+        <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:32px 20px;">
+          <div style="font-size:36px; margin-bottom:12px;">🏫</div>
+          <div style="font-family:'Playfair Display',serif; font-size:28px; color:var(--green-m); font-weight:900;">UGX 200k</div>
+          <p style="color:rgba(255,255,255,.6); font-size:13px; margin-top:8px; line-height:1.6;">Can help sustain our nursery school for a month</p>
+        </div>
+      </div>
+      <div style="margin-top:40px;">
+        <button class="btn btn-amber" onclick="window.scrollTo(0,0)">Donate Now →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Kindle Life Hub Uganda</h3>
+        <p>Empowering communities through education, sustainable livelihoods, and community-driven development. Based in Mbale, Uganda.</p>
+        <button class="btn btn-amber" style="font-size:13px; padding:10px 20px;" onclick="showPage('donate')">Donate Now</button>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('programs')">Programs</a></li>
+          <li><a onclick="showPage('impact')">Our Impact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a onclick="showPage('involve')">Volunteer</a></li>
+          <li><a onclick="showPage('involve')">Partner With Us</a></li>
+          <li><a onclick="showPage('involve')">Sponsor a Child</a></li>
+          <li><a onclick="showPage('donate')">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">kindlelifehubug@mail.com</div>
+        <div class="footer-contact-item">Mbale, Uganda</div>
+        <div class="footer-contact-item">Bugalo Village, Butaleja District</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Kindle Life Hub Uganda. All rights reserved.</span>
+      <span style="font-style:italic; color:rgba(255,255,255,.3);">Empowering Communities. Transforming Lives.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     CONTACT PAGE
+     ============================================================ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <span class="tag tag-white">Contact Us</span>
+    <h1>We Would Love<br>to Hear From You.</h1>
+    <p>Whether you are interested in partnering, donating, volunteering, or simply want to learn more about our work — we are always open to conversation. Reach out and let's talk.</p>
+  </div>
+
+  <section class="section">
+    <div class="contact-layout">
+      <div>
+        <span class="tag tag-green">Get in Touch</span>
+        <h2 class="section-title" style="font-size:32px;">Contact<br>Information</h2>
+        <p style="font-size:15px; color:var(--mid); margin-bottom:32px; line-height:1.75;">We respond to all messages as quickly as possible. For urgent matters, please reach out via email directly.</p>
+        <div class="contact-info">
+          <div class="contact-card">
+            <div class="ci-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:kindlelifehubug@mail.com">kindlelifehubug@mail.com</a></p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="ci-icon">📍</div>
+            <div>
+              <h4>Main Office</h4>
+              <p>Mbale, Eastern Uganda</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="ci-icon">🏘️</div>
+            <div>
+              <h4>Program Location</h4>
+              <p>Bugalo Village, Butaleja District, Uganda</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="ci-icon">⏰</div>
+            <div>
+              <h4>Response Time</h4>
+              <p>We aim to respond to all enquiries within 48 hours.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:28px; background:var(--green-p); border:1px solid rgba(26,107,60,.15); border-radius:16px; padding:24px;">
+          <h4 style="font-size:14px; font-weight:600; margin-bottom:8px; color:var(--green);">Reach Out For:</h4>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+            <span class="pill" style="font-size:12px; padding:6px 14px;">Partnerships</span>
+            <span class="pill" style="font-size:12px; padding:6px 14px;">Donations</span>
+            <span class="pill" style="font-size:12px; padding:6px 14px;">Volunteering</span>
+            <span class="pill" style="font-size:12px; padding:6px 14px;">General Enquiries</span>
+            <span class="pill" style="font-size:12px; padding:6px 14px;">Program Information</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <div id="formArea">
+          <h3>Send Us a Message</h3>
+          <p>Fill in the form below and we will get back to you as soon as possible.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Your first name" id="fname">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Your last name" id="lname">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com" id="email">
+          </div>
+          <div class="form-group">
+            <label>Organisation (optional)</label>
+            <input type="text" placeholder="Your organisation or company">
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="subject">
+              <option value="">— Select a subject —</option>
+              <option>Partnership Enquiry</option>
+              <option>Donation</option>
+              <option>Volunteering</option>
+              <option>Sponsor a Child</option>
+              <option>General Enquiry</option>
+              <option>Program Information</option>
+              <option>Media / Press</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell us how you would like to get involved or ask any questions you have..." id="message"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send Message →</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="tick">✅</div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:22px; margin-bottom:8px;">Message Sent!</h3>
+          <p style="font-size:15px; color:var(--mid);">Thank you for reaching out. We will be in touch within 48 hours.</p>
+          <button class="btn btn-green" style="margin-top:20px;" onclick="resetForm()">Send Another Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Kindle Life Hub Uganda</h3>
+        <p>Empowering communities through education, sustainable livelihoods, and community-driven development. Based in Mbale, Uganda.</p>
+        <button class="btn btn-amber" style="font-size:13px; padding:10px 20px;" onclick="showPage('donate')">Donate Now</button>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('programs')">Programs</a></li>
+          <li><a onclick="showPage('impact')">Our Impact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a onclick="showPage('involve')">Volunteer</a></li>
+          <li><a onclick="showPage('involve')">Partner With Us</a></li>
+          <li><a onclick="showPage('involve')">Sponsor a Child</a></li>
+          <li><a onclick="showPage('donate')">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">kindlelifehubug@mail.com</div>
+        <div class="footer-contact-item">Mbale, Uganda</div>
+        <div class="footer-contact-item">Bugalo Village, Butaleja District</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Kindle Life Hub Uganda. All rights reserved.</span>
+      <span style="font-style:italic; color:rgba(255,255,255,.3);">Empowering Communities. Transforming Lives.</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ========== PAGE NAVIGATION ==========
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === id);
+  });
+  window.scrollTo(0, 0);
+  // Close mobile menu
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// ========== MOBILE MENU ==========
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ========== COPY BANK DETAILS ==========
+function copyDetails() {
+  const text = 'Account Name: KINDLE LIFE HUB UG LIMITED\nAccount Number: 1080000021345';
+  navigator.clipboard.writeText(text).catch(() => {});
+  const btn = document.getElementById('copyBtn');
+  btn.textContent = '✅ Copied!';
+  btn.classList.add('copied');
+  setTimeout(() => {
+    btn.textContent = '📋 Copy Bank Details';
+    btn.classList.remove('copied');
+  }, 2500);
+}
+
+// ========== CONTACT FORM ==========
+function submitForm() {
+  const fname = document.getElementById('fname').value;
+  const email = document.getElementById('email').value;
+  if (!fname || !email) {
+    alert('Please fill in your name and email address.');
+    return;
+  }
+  document.getElementById('formArea').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+function resetForm() {
+  document.getElementById('formArea').style.display = 'block';
+  document.getElementById('formSuccess').style.display = 'none';
+  document.getElementById('fname').value = '';
+  document.getElementById('lname').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('message').value = '';
+}
+
+// ========== SCROLL REVEAL ==========
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+
+function initReveal() {
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+}
+initReveal();
+</script>
+</body>
+</html>
